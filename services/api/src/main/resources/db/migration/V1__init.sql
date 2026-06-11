@@ -1,0 +1,2 @@
+-- Baseline migration. Schema for users, workspaces, channels, messages, etc.
+-- is added incrementally in subsequent migrations (see Day 2+ in PLANNING.md).

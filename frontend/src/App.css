@@ -1,0 +1,25 @@
+.app-shell {
+  display: flex;
+  min-height: 100vh;
+}
+
+.sidebar {
+  width: 220px;
+  padding: 1rem;
+  background-color: #1a1d29;
+  color: #fff;
+}
+
+.sidebar nav ul {
+  list-style: none;
+  padding: 0;
+}
+
+.sidebar nav li {
+  padding: 0.5rem 0;
+}
+
+.main {
+  flex: 1;
+  padding: 1rem;
+}
