@@ -8,18 +8,58 @@
   padding: 1rem;
   background-color: #1a1d29;
   color: #fff;
+  display: flex;
+  flex-direction: column;
 }
 
 .sidebar nav ul {
   list-style: none;
   padding: 0;
+  flex: 1;
 }
 
 .sidebar nav li {
   padding: 0.5rem 0;
 }
 
+.sidebar-footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding-top: 1rem;
+  border-top: 1px solid rgba(255, 255, 255, 0.15);
+}
+
 .main {
   flex: 1;
   padding: 1rem;
+}
+
+.auth-page {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 100vh;
+}
+
+.auth-form {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  width: 320px;
+  padding: 2rem;
+  border: 1px solid #ddd;
+  border-radius: 8px;
+}
+
+.auth-form label {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+  font-size: 0.9rem;
+}
+
+.auth-error {
+  color: #c0392b;
+  font-size: 0.9rem;
 }

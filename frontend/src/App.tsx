@@ -1,32 +1,30 @@
-import { useEffect, useState } from 'react'
-import { getApiHealth } from './api/client'
+import { BrowserRouter, Navigate, Route, Routes } from 'react-router-dom'
+import { AuthProvider } from './auth/AuthContext'
+import { ProtectedRoute } from './auth/ProtectedRoute'
+import { HomePage } from './pages/HomePage'
+import { LoginPage } from './pages/LoginPage'
+import { SignupPage } from './pages/SignupPage'
 import './App.css'
 
 function App() {
-  const [apiOnline, setApiOnline] = useState<boolean | null>(null)
-
-  useEffect(() => {
-    getApiHealth().then(setApiOnline)
-  }, [])
-
   return (
-    <div className="app-shell">
-      <aside className="sidebar">
-        <h1>Slack Clone</h1>
-        <nav>
-          <ul>
-            <li>Channels</li>
-            <li>Direct Messages</li>
-          </ul>
-        </nav>
-      </aside>
-      <main className="main">
-        <p>
-          API status:{' '}
-          {apiOnline === null ? 'checking…' : apiOnline ? 'online' : 'offline'}
-        </p>
-      </main>
-    </div>
+    <AuthProvider>
+      <BrowserRouter>
+        <Routes>
+          <Route path="/login" element={<LoginPage />} />
+          <Route path="/signup" element={<SignupPage />} />
+          <Route
+            path="/"
+            element={
+              <ProtectedRoute>
+                <HomePage />
+              </ProtectedRoute>
+            }
+          />
+          <Route path="*" element={<Navigate to="/" replace />} />
+        </Routes>
+      </BrowserRouter>
+    </AuthProvider>
   )
 }
 
