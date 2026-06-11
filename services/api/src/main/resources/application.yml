@@ -21,4 +21,4 @@ server:
   port: 8080
 
 jwt:
-  secret: ${JWT_SECRET:dev-secret-change-me}
+  secret: ${JWT_SECRET:dev-secret-change-me-please-replace-with-32-bytes}
